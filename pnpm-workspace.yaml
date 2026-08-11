@@ -75,6 +75,12 @@ onlyBuiltDependencies:
   - unrs-resolver
 
 overrides:
+  # Keep Metro on the compatible image-size major while removing the
+  # vulnerable 1.x release from the dependency graph.
+  image-size: "2.0.2"
+  # minimatch 10 accepts the patched 5.x release; older minimatch branches
+  # intentionally keep their compatible brace-expansion majors.
+  "minimatch@10.2.5>brace-expansion": "5.0.9"
   # replit uses linux-x64 only, we can exclude all other platforms
   "esbuild>@esbuild/darwin-arm64": "-"
   "esbuild>@esbuild/darwin-x64": "-"

@@ -1,6 +1,6 @@
-# [Project name]
+# LoopChat
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+LoopChat is a mobile-first messaging app with private chats, group conversations, updates, calls, settings, and locally persisted messages.
 
 ## Run & Operate
 
@@ -22,23 +22,32 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/loopchat/app/(tabs)/index.tsx` — chats inbox with search and conversation navigation
+- `artifacts/loopchat/app/chat/[id].tsx` — message thread with local send/persist behavior
+- `artifacts/loopchat/app/(tabs)/updates.tsx` — status/update feed
+- `artifacts/loopchat/app/(tabs)/calls.tsx` — recent call history
+- `artifacts/loopchat/app/(tabs)/settings.tsx` — account and app settings
+- `artifacts/loopchat/context/ChatContext.tsx` — local conversation/message state and AsyncStorage persistence
+- `artifacts/loopchat/constants/colors.ts` — LoopChat light/dark semantic color tokens
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- The first build is frontend-only and uses AsyncStorage so the app is immediately usable without account or server setup.
+- Expo Router tabs keep chats, updates, calls, and settings accessible as distinct mobile-native sections.
+- The visual identity is original to LoopChat rather than copying WhatsApp branding or assets.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+LoopChat provides a familiar private messaging workflow: browse and search conversations, open a thread, send messages, see read states, browse temporary updates, review calls, and manage basic profile, privacy, notification, chat, and help settings.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+No additional preferences recorded.
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Use the managed `artifacts/loopchat: expo` workflow for the mobile preview; do not run Expo directly from the shell.
+- Keep message and conversation state in the chat context so new messages remain available after app reloads.
 
 ## Pointers
 

@@ -1,0 +1,24 @@
+kind = "mobile"
+previewPath = "/"
+title = "LoopChat"
+description = "A mobile messaging app inspired by familiar chat workflows, with private conversations, groups, status updates, calling entry points, and local persistence for a fast first-run experience."
+version = "1.0.0"
+id = "artifacts/loopchat"
+router = "expo-domain"
+
+[[services]]
+name = "expo"
+ensurePreviewReachable = "/status"
+paths = [ "/" ]
+localPort = 19574
+
+[services.development]
+run = "pnpm --filter @workspace/loopchat run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/loopchat", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/loopchat", "run", "serve" ]
+
+[services.env]
+PORT = "19574"
+BASE_PATH = "/"
